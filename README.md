@@ -133,7 +133,7 @@ make
 
 - Path traversal protection (`..` blocked)
 - Request size limits (8KB max)
-- Hidden file protection
+- Hidden file protection (names starting with `.` return 403, in the root directory and below)
 - Absolute path blocking
 
 ## HTTP Compliance
@@ -148,7 +148,6 @@ make
 - **Zombie processes** - The server uses fork-based concurrency but does not have a SIGCHLD handler or `waitpid()` call, which may create zombie processes.
 - **HEAD method** - While supported, the response always sends `Connection: close` header instead of respecting Keep-Alive.
 - **Hardcoded configurations** - Keep-Alive timeout (5s), max Keep-Alive requests (10), and socket backlog (3) are not configurable.
-- **Hidden file handling** - Inconsistent behavior: `.hidden` files in the root directory are served, but `foo/.secret` paths return 403.
 - **Method rejection** - Unsupported methods (POST, PUT, etc.) print to stdout instead of returning a proper HTTP 405 response.
 
 ## Project Structure

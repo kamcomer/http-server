@@ -128,7 +128,9 @@ END_TEST
 
 START_TEST(test_path_safe_hidden)
 {
-    ck_assert_int_eq(is_path_safe(".hidden"), 1);
+    ck_assert_int_eq(is_path_safe(".hidden"), 0);
+    ck_assert_int_eq(is_path_safe(".git/config"), 0);
+    ck_assert_int_eq(is_path_safe("name.with.dots.txt"), 1);
     ck_assert_int_eq(is_path_safe("/.hidden"), 0);
     ck_assert_int_eq(is_path_safe("foo/.secret"), 0);
 }
