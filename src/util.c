@@ -112,6 +112,11 @@ int is_path_safe(const char* path) {
     return 0;
   }
 
+  // Hidden file in the root directory; the check for "/." below covers the rest
+  if (path[0] == '.') {
+    return 0;
+  }
+
   const char* double_dot = strstr(path, "..");
   if (double_dot != NULL) {
     return 0;
